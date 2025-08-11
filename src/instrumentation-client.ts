@@ -2,7 +2,18 @@
 // The added config here will be used whenever a users loads a page in their browser.
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
+import { ORPCInstrumentation } from "@orpc/otel";
 import * as Sentry from "@sentry/nextjs";
+import {
+  SentryPropagator,
+  SentrySampler,
+  SentrySpanProcessor,
+  setupEventContextTrace,
+  wrapContextManagerClass,
+} from '@sentry/opentelemetry';
+import { WebTracerProvider, StackContextManager } from '@opentelemetry/sdk-trace-web';
+import { context, propagation, trace } from '@opentelemetry/api';
+import { registerInstrumentations } from '@opentelemetry/instrumentation';
 
 Sentry.init({
   dsn: "https://a799335d77f54f0ea2ea324f4abe1c0e@o4505045639495680.ingest.us.sentry.io/4505045639561216",
@@ -27,6 +38,26 @@ Sentry.init({
 
   // Setting this option to true will print useful information to the console while you're setting up Sentry.
   debug: false,
+});
+
+const client = Sentry.getClient()!;
+setupEventContextTrace(client);
+
+const provider = new WebTracerProvider({
+  sampler: new SentrySampler(client),
+  spanProcessors: [
+    new SentrySpanProcessor(),
+  ]
+});
+
+const SentryContextManager = wrapContextManagerClass(StackContextManager);
+
+trace.setGlobalTracerProvider(provider);
+propagation.setGlobalPropagator(new SentryPropagator());
+context.setGlobalContextManager(new SentryContextManager());
+
+registerInstrumentations({
+  instrumentations: [new ORPCInstrumentation()],
 });
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

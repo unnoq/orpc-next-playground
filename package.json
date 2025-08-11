@@ -12,11 +12,11 @@
   "devDependencies": {
     "@orpc/client": "https://pkg.pr.new/@orpc/client@4facf21",
     "@orpc/openapi": "https://pkg.pr.new/@orpc/openapi@4facf21",
+    "@orpc/otel": "https://pkg.pr.new/@orpc/otel@4facf21",
     "@orpc/react": "https://pkg.pr.new/@orpc/react@4facf21",
     "@orpc/react-query": "https://pkg.pr.new/@orpc/react-query@4facf21",
     "@orpc/server": "https://pkg.pr.new/@orpc/server@4facf21",
     "@orpc/zod": "https://pkg.pr.new/@orpc/zod@4facf21",
-    "@orpc/otel": "https://pkg.pr.new/@orpc/otel@4facf21",
     "@tanstack/react-query": "^5.75.7",
     "@types/node": "^22.15.17",
     "@types/react": "^19.1.4",
@@ -29,6 +29,11 @@
   },
   "packageManager": "pnpm@10.11.0+sha512.6540583f41cc5f628eb3d9773ecee802f4f9ef9923cc45b69890fb47991d4b092964694ec3a4f738a420c918a333062c8b925d312f42e4f0c263eb603551f977",
   "dependencies": {
-    "@sentry/nextjs": "^10.3.0"
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/instrumentation": "^0.203.0",
+    "@opentelemetry/sdk-trace-base": "^2.0.1",
+    "@opentelemetry/sdk-trace-web": "^2.0.1",
+    "@sentry/nextjs": "^10.3.0",
+    "@sentry/opentelemetry": "^10.3.0"
   }
 }

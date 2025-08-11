@@ -3,6 +3,7 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import * as Sentry from "@sentry/nextjs";
+import {ORPCInstrumentation} from '@orpc/otel'
 
 Sentry.init({
   dsn: "https://a799335d77f54f0ea2ea324f4abe1c0e@o4505045639495680.ingest.us.sentry.io/4505045639561216",
@@ -15,4 +16,8 @@ Sentry.init({
 
   // Setting this option to true will print useful information to the console while you're setting up Sentry.
   debug: false,
+
+  openTelemetryInstrumentations: [
+    new ORPCInstrumentation(),
+  ]
 });
